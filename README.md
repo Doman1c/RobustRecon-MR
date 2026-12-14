@@ -102,6 +102,8 @@ Floating-point results and iteration counts may vary slightly across environment
 
 ## Development results on fastMRI
 
+### Reviewed development set · 8 volumes
+
 We evaluated one middle slice from each of **eight previously reviewed axial T2-weighted brain volumes**. Both acceleration settings used the same slices and included 24 central PE lines in the sampling budget. We compared unscaled magnitudes in a common center crop against the stored RSS reference.
 
 | Development comparison | 2× | 4× |
@@ -113,9 +115,26 @@ We evaluated one middle slice from each of **eight previously reviewed axial T2-
 
 **Selection upper bound.** For each volume, we used the reference to choose the best of seven CG configurations. The baseline was the best single configuration across all eight volumes at each acceleration. NMSE is the square of NRMSE. The limited reduction in mean NMSE did not justify proceeding to a held-out measurement selector.
 
-In some slices, CG-SENSE reduced error where the coil maps were nonzero but had higher error over the full crop. Outside the map support, the predicted RSS is zero while the noisy reference can retain substantial energy.
+### Same-batch pilot · 10 previously unseen volumes
 
-**These observations are exploratory.** All eight volumes contributed to development and are excluded from future blind testing. Volume counts do not establish subject independence.
+We screened the same fastMRI batch in archive order, excluding reviewed volumes, duplicates and identifiable related exams. Before scoring, we locked ten eligible volumes and one middle slice per volume. **CG-SENSE improved on zero filling within the common support in 10/10 volumes. The ranking reversed over the full crop in 4/10. In 3 of those 4, the fixed-support lower bound alone exceeded the full-crop zero-filled error.** All ten pairs were evaluable.
+
+| Fixed 2× comparison, one middle slice per volume | Development (reviewed) | Same-batch pilot (unseen before scoring) |
+|---|---:|---:|
+| Lower CG-SENSE NRMSE within the common support | 8/8 | 10/10 |
+| Lower CG-SENSE NRMSE inside support but higher over the full crop | 3/8 | 4/10 |
+| Reversals where the bound strictly exceeded full-crop zero-filled NRMSE | 2/3 | 3/4 |
+
+Both cohorts used exact 2× sampling with 24 central lines in the budget. CG-SENSE used a single set of ESPIRiT maps estimated from the central 24 × 24 block, an eigenvalue cutoff of 0.95 and λ = 0.01. The methods shared complex measurements, crop and unscaled RSS reference. We evaluated both inside the region where the coil maps were nonzero. In the pilot, the median paired change in NRMSE (CG-SENSE minus zero filling) was −8.293 percentage points inside support and −2.297 points over the full crop.
+
+The output RSS(Sx) vanishes outside support. Its full-crop NRMSE is therefore at least **the square root of the fraction of reference energy outside support**. In three reversals even a perfect fit inside that fixed support could not beat zero filling. The bound alone was inconclusive for the fourth. The excluded region may contain low-signal tissue and noise, so the comparison cannot establish tissue loss.
+
+**Scope.** We report the cohorts separately. This single-slice pilot checks the observation in new volumes from the same batch. It establishes neither subject independence nor performance in a new domain. Both cohorts have now been reviewed and are excluded from future blind testing.
+
+### Two separate implementation checks
+
+- **Synthetic coil mismatch.** With the noiseless phantom and measurements fixed, we changed only the maps used in the inverse problem. Full-image NRMSE was 0.290% with exact maps, 1.637% with smooth relative gain and phase errors, and 0.816% with a one-pixel PE shift. These artificial perturbations cannot quantify the effects of motion in real scans.
+- **Wavelet-SENSE.** On two reviewed development volumes, we reused the measurements and maps of the fixed development CG configuration (2×, 24 × 24, cutoff 0.90). Full-crop NRMSE changed from 7.02% to 6.87% and from 17.82% to 17.81%. Both wavelet solves converged and took longer. This was a numerical smoke test. The ten-volume pilot did not evaluate Wavelet-SENSE.
 
 ## Tests
 
