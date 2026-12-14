@@ -169,3 +169,7 @@ htmlcov/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# Reviewed synthetic README figures only
+!/docs/images/synthetic-sense.png
+!/docs/images/pe-lines.png
