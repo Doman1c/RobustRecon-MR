@@ -1,0 +1,6 @@
+# All public tests and the optional fastMRI tools.
+-r requirements.txt
+pytest>=8
+h5py>=3.12
+Pillow>=10
+sigpy==0.1.27

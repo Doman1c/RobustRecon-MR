@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Keep the byte representation used by existing local FFT verification records.
+simulation/fft.py text eol=crlf
